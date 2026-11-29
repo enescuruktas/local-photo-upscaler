@@ -1,0 +1,29 @@
+[project]
+name = "local-photo-upscaler"
+version = "1.0.0"
+description = "Offline, GPU-accelerated 2K/4K photo upscaler using NCNN Vulkan (Real-ESRGAN and RealSR)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "Pillow>=13.0.0",
+    "numpy>=1.26.4,<2.0",
+    "opencv-contrib-python>=4.10.0.84",
+    "scikit-image>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
+markers = [
+    "gpu: integration tests requiring local NCNN Vulkan binaries and a compatible GPU",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
